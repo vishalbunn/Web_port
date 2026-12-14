@@ -31,7 +31,7 @@ const Footer = () => {
             {/* Signature Area */}
             <div className="absolute bottom-10 w-full flex flex-col items-center justify-center z-20 pointer-events-none">
                 <div className="font-sans text-[11px] tracking-widest text-stone-500 uppercase flex gap-4 pointer-events-auto">
-                    <span>© 2025 Vishal Hota</span>
+                    <span>© 2026 Vishal Hota</span>
                     <span className="text-stone-700">|</span>
                     <a href="https://www.linkedin.com/in/vishal-hota-9a3858204/" target="_blank" rel="noopener noreferrer" className="hover:text-stone-300 transition-colors">LinkedIn</a>
                     <span className="text-stone-700">|</span>

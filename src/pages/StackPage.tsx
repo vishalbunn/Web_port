@@ -6,7 +6,7 @@ const categories = [
         title: "Machine Learning",
         description: "Building reliable ML pipelines and optimizing models for production environments.",
         icon: <Cpu size={24} className="text-emerald-600 mb-6" />,
-        skills: ["TensorFlow", "PyTorch", "XGBoost", "CatBoost", "Scikit", "Pandas", "NumPy"]
+        skills: ["Scikit-learn", "CatBoost", "XGBoost", "LightGBM", "SHAP", "Embeddings", "Pandas", "NumPy"]
     },
     {
         title: "Interface Engineering",
@@ -15,22 +15,22 @@ const categories = [
         skills: ["React", "TypeScript", "JavaScript", "HTML5", "CSS3", "TailwindCSS", "Component Architecture", "REST API Integration"]
     },
     {
-        title: "Automation",
-        description: "Orchestrating complex workflows to reduce manual intervention overhead.",
+        title: "Agentic AI & Integration",
+        description: "Multi-agent orchestration, RAG, and enterprise integration workflows that reduce manual intervention.",
         icon: <Terminal size={24} className="text-emerald-600 mb-6" />,
-        skills: ["n8n", "RPA", "Workflow Orchestration", "Zapier", "Python Scripts"]
+        skills: ["Multi-Agent Orchestration", "RAG", "LLM Workflows", "Prompt Engineering", "Boomi (Dell Boomi)"]
     },
     {
         title: "Cloud & Infrastructure",
         description: "Deploying and managing scalable architectures across distributed cloud environments.",
         icon: <Cloud size={24} className="text-emerald-600 mb-6" />,
-        skills: ["AWS", "Azure", "Docker", "Kubernetes", "Containerized APIs"]
+        skills: ["Docker", "Linux", "Git", "GitHub Actions", "CI/CD", "Azure AI (AI-900)"]
     },
     {
-        title: "Backend Systems",
-        description: "Engineering robust APIs, data architectures and monitoring solutions.",
+        title: "Backend & Testing",
+        description: "Canonical REST APIs, async Python services, and load and performance testing.",
         icon: <Database size={24} className="text-emerald-600 mb-6" />,
-        skills: ["Python", "Flask", "FastAPI", "SQL", "PostgreSQL", "Monitoring & Logging"]
+        skills: ["Python", "Java", "C", "FastAPI", "Pydantic", "asyncio", "Swagger/OpenAPI", "SQL", "MongoDB", "SQLite", "SQLAlchemy", "Pytest", "Apache JMeter", "Postman"]
     }
 ];
 

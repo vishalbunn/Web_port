@@ -16,6 +16,10 @@ const ContactPage = () => {
                 </p>
             </div>
 
+            <p className="font-sans text-stone-500 text-sm mb-8 text-center">
+                Hyderabad, India · <a href="mailto:vishalhota253@gmail.com" className="underline">vishalhota253@gmail.com</a> · +91-8125062999
+            </p>
+
             <motion.form
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}

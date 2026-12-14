@@ -12,7 +12,7 @@ export interface Project {
   architecture: string;
   icon: React.ReactNode;
   links: {
-    github: string;
+    github?: string;
     live?: string;
     caseStudy?: string;
   };
@@ -21,23 +21,69 @@ export interface Project {
 
 export const projectsData: Project[] = [
   {
+    id: "ticket-routing",
+    title: "Multi-Agent AI Ticket Routing with RAG",
+    description: "Four-agent pipeline (Retrieval, Triage, Validation, Review) coordinated by an orchestrator that turns raw support tickets into validated JSON decisions: category, priority, team, sentiment, and confidence. Built at Calfus Inc.",
+    capabilities: [
+      "RAG with OpenAI embeddings and cosine-similarity retrieval over past tickets",
+      "Self-repairing JSON validation and retry with exponential backoff",
+      "Graceful degradation on LLM outages and rule-based human escalation",
+      "Admin console with Kanban lifecycle and load-balanced assignment across 15 departments"
+    ],
+    metrics: [
+      { label: "Agents", value: "4" },
+      { label: "Departments", value: "15" },
+      { label: "Pytest Tests", value: "21" }
+    ],
+    stack: ["Python", "FastAPI", "OpenAI", "Pydantic", "SQLAlchemy", "SQLite", "NumPy", "Pytest"],
+    architecture: "Raw Ticket -> Orchestrator -> Retrieval (RAG) -> Triage -> Validation -> Review -> Validated JSON Decision",
+    icon: <Network size={24} strokeWidth={1.5} />,
+    links: {
+      caseStudy: "/projects/ticket-routing"
+    },
+    deployed: true
+  },
+  {
+    id: "onelink",
+    title: "OneLink - Enterprise Integration Platform",
+    description: "Canonical REST APIs standardizing data exchange across enterprise systems, connected to downstream apps through Boomi workflows. Built at Calfus Inc. (Jul 2026 - Present).",
+    capabilities: [
+      "Canonical REST APIs with FastAPI and Pydantic",
+      "Boomi (Dell Boomi) integration workflows to downstream enterprise apps",
+      "Swagger/OpenAPI contracts documented and validated",
+      "Load and performance testing with Apache JMeter before release"
+    ],
+    metrics: [
+      { label: "API Style", value: "Canonical" },
+      { label: "Integration", value: "Boomi" },
+      { label: "Load Tested", value: "JMeter" }
+    ],
+    stack: ["Python", "FastAPI", "Pydantic", "Boomi", "Apache JMeter", "Swagger/OpenAPI"],
+    architecture: "Enterprise Systems -> Canonical REST API (FastAPI) -> Boomi Workflows -> Downstream Apps | JMeter Load Validation",
+    icon: <Layers size={24} strokeWidth={1.5} />,
+    links: {
+      caseStudy: "/projects/onelink"
+    },
+    deployed: true
+  },
+  {
     id: "health-ai",
-    title: "Health Risk Predictor",
-    description: "Machine learning system designed to predict physiological health risk levels for enhanced athletes using structured biomarker, lifestyle, and training data.",
+    title: "Explainable ML for Athlete Health-Risk Classification",
+    description: "End-to-end multi-class health-risk classification pipeline for athletes, benchmarking CatBoost, XGBoost, and LightGBM, with conformal prediction for uncertainty-aware outputs and SHAP for explanations.",
     capabilities: [
       "Synthetic physiological dataset (3000+ profiles)",
       "Multi-class risk prediction",
       "Biomarker-driven modeling",
-      "SHAP interpretability",
-      "API-ready architecture"
+      "Conformal prediction flags uncertain cases for expert review",
+      "SHAP global and per-athlete explanations"
     ],
     metrics: [
       { label: "Accuracy", value: "99.67%" },
       { label: "F1 Score", value: "0.94" },
       { label: "Confidence", value: "High" }
     ],
-    stack: ["Python", "XGBoost", "CatBoost", "Pandas", "Scikit-learn", "Docker"],
-    architecture: "Biomarker Data -> Preprocessing -> SHAP Feature Selection -> CatBoost Classifier -> Risk Level Prediction",
+    stack: ["Python", "CatBoost", "XGBoost", "LightGBM", "SHAP", "Conformal Prediction", "Scikit-learn", "Pandas"],
+    architecture: "Biomarker Data -> Preprocessing -> CatBoost Classifier -> Conformal Prediction Sets -> SHAP Explanations -> Risk Level",
     icon: <Activity size={24} strokeWidth={1.5} />,
     links: {
       github: "https://github.com/vishalbunn",
@@ -186,13 +232,15 @@ const ProjectsPage = () => {
               </div>
 
               <div className="flex gap-4 mt-auto pt-4">
-                <a
-                  href={project.links.github} target="_blank" rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-black text-white rounded-2xl font-sans text-sm font-bold shadow-lg hover:bg-stone-900 transition-all"
-                >
-                  <Github size={18} />
-                  GitHub
-                </a>
+                {project.links.github && (
+                  <a
+                    href={project.links.github} target="_blank" rel="noopener noreferrer"
+                    className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-black text-white rounded-2xl font-sans text-sm font-bold shadow-lg hover:bg-stone-900 transition-all"
+                  >
+                    <Github size={18} />
+                    GitHub
+                  </a>
+                )}
                 {project.links.live ? (
                   <a
                     href={project.links.live} target="_blank" rel="noopener noreferrer"

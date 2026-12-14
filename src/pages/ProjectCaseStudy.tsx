@@ -44,6 +44,7 @@ const ProjectCaseStudy = () => {
                     {project.description}
                 </p>
 
+                {project.links.github && (
                 <div className="flex mt-10">
                     <a
                         href={project.links.github} target="_blank" rel="noopener noreferrer"
@@ -52,6 +53,7 @@ const ProjectCaseStudy = () => {
                         <Github size={16} /> View Source Code
                     </a>
                 </div>
+                )}
             </div>
 
             {/* Metrics Breakdown */}

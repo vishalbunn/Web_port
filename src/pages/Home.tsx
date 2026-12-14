@@ -26,7 +26,7 @@ const Home = () => {
                             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
                             className="font-sans text-xl md:text-2xl text-black font-semibold leading-tight flex-1 max-w-md"
                         >
-                            AI Engineer building intelligent systems and intuitive interfaces.
+                            Software Engineer (Python & AI) building multi-agent systems and enterprise APIs.
                         </motion.h2>
 
                         <motion.p
@@ -35,7 +35,7 @@ const Home = () => {
                             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
                             className="font-sans text-base text-[#666666] leading-relaxed flex-1 max-w-sm"
                         >
-                            Designing machine learning systems, automation workflows, and scalable AI infrastructure for real-world products.
+                            Computer Science undergraduate at KL University (CGPA 9.7/10) building scalable Python backends, multi-agent AI with RAG, and canonical REST APIs for enterprise integration.
                         </motion.p>
                     </div>
 
@@ -86,7 +86,7 @@ const Home = () => {
                         </div>
                         <h3 className="text-black font-semibold text-lg mb-3">AI Systems</h3>
                         <p className="text-[#666666] text-sm leading-relaxed">
-                            Designing predictive machine learning models and intelligent data pipelines.
+                            Multi-agent orchestration, RAG, and explainable ML models built for real workflows.
                         </p>
                     </div>
 
@@ -95,9 +95,9 @@ const Home = () => {
                         <div className="w-10 h-10 flex items-center mb-12 text-black">
                             <Server size={24} strokeWidth={1.5} />
                         </div>
-                        <h3 className="text-black font-semibold text-lg mb-3">ML Deployment</h3>
+                        <h3 className="text-black font-semibold text-lg mb-3">Backend & APIs</h3>
                         <p className="text-[#666666] text-sm leading-relaxed">
-                            Deploying AI models using scalable APIs with automated CI/CD workflows.
+                            Canonical REST APIs with FastAPI, Pydantic, and async Python, documented with Swagger/OpenAPI.
                         </p>
                     </div>
 
@@ -106,9 +106,47 @@ const Home = () => {
                         <div className="w-10 h-10 flex items-center mb-12 text-black">
                             <Code size={24} strokeWidth={1.5} />
                         </div>
-                        <h3 className="text-black font-semibold text-lg mb-3">Automation</h3>
+                        <h3 className="text-black font-semibold text-lg mb-3">Integration & Testing</h3>
                         <p className="text-[#666666] text-sm leading-relaxed">
-                            Building workflow automation systems that integrate machine learning into real-world applications.
+                            Boomi workflows, JMeter load testing, Pytest suites, and CI/CD with GitHub Actions.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            {/* EXPERIENCE SECTION */}
+            <section className="w-full max-w-5xl mx-auto py-24 relative z-20 border-t border-black/[0.05]">
+                <h2 className="text-black font-display font-semibold tracking-tight text-2xl mb-14">Experience</h2>
+                <div className="flex flex-col gap-6">
+                    <div className="ai-panel p-8">
+                        <div className="flex flex-col md:flex-row md:justify-between gap-1 mb-4">
+                            <h3 className="text-black font-semibold text-lg">Software Engineer Intern (Python &amp; AI) · Calfus Inc.</h3>
+                            <span className="text-[#888888] text-sm">Jul 2026 - Present · Bangalore, India</span>
+                        </div>
+                        <ul className="text-[#666666] text-sm leading-relaxed list-disc pl-5 space-y-2">
+                            <li>Build agentic AI systems and Python backend services with FastAPI, Pydantic, and async programming for enterprise automation.</li>
+                            <li>Deliver client integration work spanning canonical REST APIs, Boomi workflows, and JMeter load testing.</li>
+                            <li>Design, document, and validate API contracts with Swagger/OpenAPI, and integrate front-end UI flows with backend APIs.</li>
+                        </ul>
+                    </div>
+                    <div className="ai-panel p-8">
+                        <div className="flex flex-col md:flex-row md:justify-between gap-1 mb-4">
+                            <h3 className="text-black font-semibold text-lg">Research Intern · Indian Internet Foundation (IIFON)</h3>
+                            <span className="text-[#888888] text-sm">Feb 2025 - Jul 2025 · India</span>
+                        </div>
+                        <ul className="text-[#666666] text-sm leading-relaxed list-disc pl-5 space-y-2">
+                            <li>Developed scalable ingestion and normalization pipelines for real-time network telemetry across Android and web.</li>
+                            <li>Integrated IP, DNS, and latency measurement APIs to improve network diagnostics and data reliability.</li>
+                            <li>Built monitoring and alerting pipelines for SLA evaluation and anomaly detection.</li>
+                        </ul>
+                    </div>
+                    <div className="ai-panel p-8">
+                        <div className="flex flex-col md:flex-row md:justify-between gap-1 mb-4">
+                            <h3 className="text-black font-semibold text-lg">B.Tech, Computer Science and Engineering · KL University</h3>
+                            <span className="text-[#888888] text-sm">Expected May 2027 · CGPA 9.7 / 10</span>
+                        </div>
+                        <p className="text-[#666666] text-sm leading-relaxed">
+                            Microsoft Azure AI Fundamentals (AI-900) · Advanced Automation by Aviatrix · Member, ACM Student Chapter (led hackathons and technical programs).
                         </p>
                     </div>
                 </div>
@@ -119,7 +157,7 @@ const Home = () => {
                 {/* Headers */}
                 <div className="mb-12 flex flex-col items-center text-center">
                     <p className="text-[#888888] text-xs font-semibold tracking-widest uppercase mb-4">Featured Project</p>
-                    <h2 className="text-black font-display font-bold tracking-tight text-4xl mb-6">Health Risk Predictor</h2>
+                    <h2 className="text-black font-display font-bold tracking-tight text-4xl mb-6">Explainable ML for Athlete Health-Risk Classification</h2>
 
                     <p className="text-[#333333] text-lg max-w-2xl leading-relaxed text-center mb-5">
                         Machine learning system designed to predict physiological health risk levels for enhanced athletes using structured biomarker, lifestyle, and training data.
