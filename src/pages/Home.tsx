@@ -117,8 +117,7 @@ const MetaStrip = () => {
     return (
         <div className="w-full max-w-5xl mx-auto px-6">
             <div className="flex items-center justify-between py-3 border-b border-slate-900/10 font-mono text-[11px] tracking-[0.16em] uppercase text-slate-500">
-                <span>Portfolio ©2026</span>
-                <span className="hidden sm:inline">Bangalore · 12.97°N 77.59°E</span>
+                <span>Bangalore · 12.97°N 77.59°E</span>
                 <span>Local time <span className="text-slate-800 tabular-nums">{time}</span> IST</span>
             </div>
         </div>
