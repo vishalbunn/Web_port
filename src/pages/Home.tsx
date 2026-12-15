@@ -34,13 +34,13 @@ const experience = [
     },
 ];
 
-/** Editorial section: sticky number + title in a left rail, content on the right. */
-const Section = ({ id, num, title, children }: { id: string; num: string; title: string; children: ReactNode }) => (
+/** Editorial section: sticky number + title in a left rail, content on the right. `wide` puts the title on top and uses the full width. */
+const Section = ({ id, num, title, children, wide }: { id: string; num: string; title: string; children: ReactNode; wide?: boolean }) => (
     <section id={id} className="w-full border-t border-slate-900/10 scroll-mt-16">
-        <div className="max-w-5xl mx-auto px-6 py-16 md:py-20 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-8 md:gap-12">
-            <div className="md:sticky md:top-28 self-start">
+        <div className={`${wide ? 'max-w-6xl' : 'max-w-5xl'} mx-auto px-6 py-16 md:py-20 ${wide ? 'flex flex-col gap-10' : 'grid grid-cols-1 md:grid-cols-[170px_1fr] gap-8 md:gap-12'}`}>
+            <div className={wide ? 'flex items-baseline gap-4' : 'md:sticky md:top-28 self-start'}>
                 <span className="font-mono text-xs text-blue-600 tracking-widest">{num}</span>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 mt-2 leading-none">{title}</h2>
+                <h2 className={`text-3xl md:text-4xl font-bold tracking-tight text-slate-900 ${wide ? '' : 'mt-2 leading-none'}`}>{title}</h2>
             </div>
             <motion.div
                 initial={{ opacity: 0, y: 18 }}
@@ -190,11 +190,11 @@ const Home = () => {
             <Marquee />
 
             {/* PROJECTS */}
-            <Section id="projects" num="01" title="Projects">
+            <Section id="projects" num="01" title="Projects" wide>
                 <p className="text-base text-slate-600 leading-7 max-w-xl mb-8">
-                    Each card shows how the system works. Where there's a live app, flip to its preview.
+                    Each card shows how the system works. Click a diagram to enlarge it, or flip to the live preview where there is one.
                 </p>
-                <div className="flex flex-col gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                     {projectsData.map((p, i) => (
                         <ProjectCard key={p.id} project={p} index={i} />
                     ))}

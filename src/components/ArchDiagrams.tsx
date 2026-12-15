@@ -12,7 +12,7 @@ const Frame = ({ viewBox, label, children }: { viewBox: string; label: string; c
     const id = useId().replace(/:/g, '');
     return (
         <ArrowCtx.Provider value={id}>
-            <svg viewBox={viewBox} role="img" aria-label={label} className="w-full h-auto min-w-[620px] select-none">
+            <svg viewBox={viewBox} role="img" aria-label={label} className="w-full h-auto select-none">
                 <title>{label}</title>
                 <defs>
                     <marker id={id} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">

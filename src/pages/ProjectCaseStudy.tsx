@@ -83,7 +83,7 @@ const ProjectCaseStudy = () => {
             {/* Architecture */}
             <Block label="System at a glance">
                 <div className="rounded-2xl border border-slate-900/10 bg-white/80 p-4 md:p-8 overflow-x-auto">
-                    <ArchDiagram id={project.id} />
+                    <div className="min-w-[620px]"><ArchDiagram id={project.id} /></div>
                 </div>
             </Block>
 
