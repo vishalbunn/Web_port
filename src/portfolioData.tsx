@@ -104,9 +104,9 @@ export const projectsData: Project[] = [
       "Background task orchestration"
     ],
     metrics: [
-      { label: "Latency Monitoring", value: "Real-time" },
-      { label: "Distributed Anchors", value: "Verified" },
-      { label: "Async Processing", value: "Scalable" }
+      { label: "Check types", value: "3" },
+      { label: "Task queue", value: "Redis" },
+      { label: "Workers", value: "Celery" }
     ],
     stack: ["Django", "Django REST Framework", "Celery", "Redis", "Python", "Networking"],
     architecture: "Django API -> Celery Queue -> Redis Broker -> Background Workers -> Anchor Network Tests -> RTT Analytics",
@@ -130,16 +130,17 @@ export const projectsData: Project[] = [
       "Dynamic agent orchestration based on query complexity"
     ],
     metrics: [
-      { label: "Agents", value: "9+" },
-      { label: "Reasoning Depth", value: "Multi-round" },
-      { label: "Decision Output", value: "Structured" }
+      { label: "Decision domains", value: "5" },
+      { label: "Debate modes", value: "2" },
+      { label: "Benchmark queries", value: "30" }
     ],
     stack: ["FastAPI", "Python", "Groq LLaMA 3.1", "Multi-Agent Systems", "Async APIs"],
     architecture: "User Query -> Orchestrator -> Multi-Agent Debate -> Bias & Critic -> Consensus -> Final Decision + Scoring",
     icon: <Layers size={24} strokeWidth={1.5} />,
     links: {
       github: "https://github.com/vishalbunn/Aegis-AI-",
-      live: "https://aegis-ai-gamma-silk.vercel.app/"
+      live: "https://aegis-ai-gamma-silk.vercel.app/",
+      caseStudy: "/projects/aegis-ai"
     },
     deployed: false,
     screenshot: "/screens/aegis.jpg"

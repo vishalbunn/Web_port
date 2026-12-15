@@ -65,14 +65,14 @@ const Pill = ({ x, y, w, text, best }: { x: number; y: number; w: number; text: 
 /* ---------- 1. Multi-agent ticket routing ---------- */
 const TicketRouting = () => (
     <Frame viewBox="0 0 700 318" label="Ticket routing: a ticket flows through an orchestrator and four agents to a validated JSON decision">
-        <Node x={10} y={14} w={130} h={52} title="Support ticket" lines={['raw text in']} />
-        <Edge d="M140 40 H190" />
-        <Node x={190} y={14} w={300} h={52} title="Orchestrator" lines={['coordinates the four agents', 'validated JSON out']} accent />
-        <Edge d="M490 40 H540" />
-        <Node x={540} y={14} w={150} h={52} title="Decision (JSON)" lines={['category · priority', 'team · sentiment']} />
+        <Node x={10} y={14} w={130} h={58} title="Support ticket" lines={['raw text in']} />
+        <Edge d="M140 43 H190" />
+        <Node x={190} y={14} w={300} h={58} title="Orchestrator" lines={['coordinates the four agents', 'validated JSON out']} accent />
+        <Edge d="M490 43 H540" />
+        <Node x={540} y={14} w={150} h={58} title="Decision (JSON)" lines={['category · priority', 'team · sentiment']} />
 
         <Group x={0} y={100} w={700} h={96} label="AGENT PIPELINE" />
-        <Edge d="M340 66 V100" />
+        <Edge d="M340 72 V100" />
         <Node x={10} y={122} w={150} h={60} title="Retrieval" lines={['OpenAI embeddings', 'cosine similarity']} />
         <Node x={185} y={122} w={150} h={60} title="Triage" lines={['category · priority', 'team · sentiment']} />
         <Node x={360} y={122} w={150} h={60} title="Validation" lines={['self-repairing JSON', 'retry + backoff']} />
@@ -80,7 +80,7 @@ const TicketRouting = () => (
         <Edge d="M160 152 H185" />
         <Edge d="M335 152 H360" />
         <Edge d="M510 152 H535" />
-        <Edge d="M650 122 V66" />
+        <Edge d="M650 122 V72" />
 
         <Edge d="M85 182 V246" label="query" lx={93} ly={222} />
         <Edge d="M260 182 V246" />
