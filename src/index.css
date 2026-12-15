@@ -1,21 +1,75 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ai-bg: #FFFFFF;
+  --color-ai-bg: #f6f8fe;
   --color-ai-surface: #FFFFFF;
   --color-ai-primary: #000000;
   --color-ai-secondary: #666666;
   --color-ai-accent: #333333;
 
-  /* Robust font stack assignments */
-  --font-sans: "Inter", "DM Sans", system-ui, sans-serif;
+  /* Font stacks */
+  --font-sans: "DM Sans", "Inter", system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
   --font-heading: "Bebas Neue", cursive;
+
+  /* Royal blue accent. Legacy emerald utilities (case-study page) follow it. */
+  --color-accent: #2563eb;
+  --color-accent-2: #0ea5e9;
+  --color-emerald-500: #3b82f6;
+  --color-emerald-600: #2563eb;
+  --color-emerald-700: #1d4ed8;
+
+  --color-paper: #f6f8fe;
+  --color-paper-2: #eaf0fb;
+  --dot: rgba(37, 99, 235, 0.16);
+}
+
+/* Dark theme: re-point the palette variables; every utility follows. */
+.dark {
+  color-scheme: dark;
+  --color-ai-bg: #0b0d17;
+  --color-paper: #0b0d17;
+  --color-paper-2: #161a2b;
+  --color-white: #131728;
+  --color-black: #eef1fb;
+  --color-slate-50: #131728;
+  --color-slate-100: #181d30;
+  --color-slate-200: #222842;
+  --color-slate-300: #343c5c;
+  --color-slate-400: #7d88a8;
+  --color-slate-500: #9aa5c4;
+  --color-slate-600: #b6bfd9;
+  --color-slate-700: #ccd3e8;
+  --color-slate-800: #e2e7f5;
+  --color-slate-900: #f1f4fc;
+  --color-blue-600: #4f8bff;
+  --color-blue-700: #8db3ff;
+  --dot: rgba(150, 175, 255, 0.12);
+}
+
+/* Subtrees that are dark in both themes (footer, terminal card) keep the light-mode palette */
+.theme-fixed {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
 }
 
 @layer base {
   html {
-    font-family: "Inter", "DM Sans", system-ui, sans-serif;
+    font-family: "DM Sans", "Inter", system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -55,13 +109,73 @@
 
 /* Hyper-Minimalist Panel Defaults */
 .ai-panel {
-  @apply bg-white border border-black/[0.08] relative transition-all duration-300 rounded-[12px];
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  @apply border border-black/[0.07] relative transition-all duration-300 rounded-2xl;
+  background: color-mix(in srgb, var(--color-white) 85%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(37, 99, 235, 0.12);
 }
 
 .ai-panel:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 10px 15px -3px rgba(0, 0, 0, 0.03);
-  @apply border-black/[0.12];
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 18px 40px -16px rgba(37, 99, 235, 0.30);
+}
+
+/* Shared design primitives */
+.gradient-accent {
+  background: linear-gradient(100deg, #2563eb 10%, #3b82f6 60%, #7aa2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .gradient-accent {
+  background: linear-gradient(100deg, #7aa2ff 10%, #7aa2ff 60%, #93b4ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, #0f172a 20%, #2563eb 55%, #3b82f6 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest;
+  color: var(--color-accent);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+}
+
+.chip {
+  @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+  background: rgba(37, 99, 235, 0.07);
+  color: var(--color-blue-700);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.btn-accent {
+  background: linear-gradient(110deg, #2563eb, #3b82f6);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.6);
+}
+
+.btn-accent:hover {
+  box-shadow: 0 12px 28px -8px rgba(37, 99, 235, 0.75);
+}
+
+/* Section headings get the accent underline treatment */
+main h2.section-title {
+  @apply text-2xl md:text-3xl font-bold tracking-tight text-black;
 }
 
 /* Minimalist Button Micro Interaction */
@@ -77,3 +191,23 @@
 .btn-micro:active {
   transform: translateY(0) scale(0.98);
 }
+
+.bg-dots {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+}
+
+html { transition: background-color 0.3s ease; }
+.dark .ai-panel { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6); }
+
+@keyframes glow-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, 24px, 0) scale(1.08); }
+}
+.hero-glow { animation: glow-drift 14s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-glow { animation: none; } }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 42s linear infinite; }
+.marquee-mask:hover .marquee-track { animation-play-state: paused; }
+.marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }

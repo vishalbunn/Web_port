@@ -8,7 +8,7 @@ const Layout = () => {
     const location = useLocation();
 
     return (
-        <div className="min-h-screen bg-stone-100 text-stone-900 flex flex-col items-center w-full overflow-hidden relative">
+        <div className="min-h-screen bg-paper text-slate-900 flex flex-col items-center w-full overflow-hidden relative">
             <AIBackground />
 
             <Navbar />

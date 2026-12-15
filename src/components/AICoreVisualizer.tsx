@@ -39,11 +39,11 @@ const AICoreVisualizer = () => {
                 className="absolute w-full h-full rounded-full border border-dashed border-ai-primary/20"
             >
                 {/* Node 1 */}
-                <div className="absolute top-0 left-1/2 -mt-2 -ml-2 w-4 h-4 bg-ai-primary rounded-full shadow-[0_0_10px_#0ea5e9]"></div>
+                <div className="absolute top-0 left-1/2 -mt-2 -ml-2 w-4 h-4 bg-ai-primary rounded-full shadow-[0_0_10px_#3b82f6]"></div>
                 {/* Node 2 */}
                 <div className="absolute bottom-0 left-1/2 -mb-2 -ml-2 w-4 h-4 bg-ai-secondary rounded-full shadow-[0_0_10px_#8b5cf6]"></div>
                 {/* Node 3 */}
-                <div className="absolute top-1/2 left-0 -mt-2 -ml-2 w-3 h-3 bg-ai-accent rounded-full shadow-[0_0_10px_#059669]"></div>
+                <div className="absolute top-1/2 left-0 -mt-2 -ml-2 w-3 h-3 bg-ai-accent rounded-full shadow-[0_0_10px_#2563eb]"></div>
             </motion.div>
 
             {/* Crosshairs & Alignment Marks for military/lab feel */}
