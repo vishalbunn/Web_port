@@ -1,7 +1,4 @@
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Github, Activity, Network, Layers } from 'lucide-react';
-import { Link } from 'react-router-dom';
-
+import { Activity, Network, Layers } from 'lucide-react';
 
 export interface Project {
   id: string;
@@ -18,6 +15,7 @@ export interface Project {
     caseStudy?: string;
   };
   deployed?: boolean;
+  screenshot?: string;
 }
 
 export const projectsData: Project[] = [
@@ -79,9 +77,9 @@ export const projectsData: Project[] = [
       "SHAP global and per-athlete explanations"
     ],
     metrics: [
-      { label: "Models benchmarked", value: "3" },
-      { label: "Uncertainty", value: "Conformal" },
-      { label: "Explainability", value: "SHAP" }
+      { label: "CV accuracy", value: "94.84%" },
+      { label: "Conformal coverage", value: "95.78%" },
+      { label: "AUC-ROC", value: "0.987" }
     ],
     stack: ["Python", "CatBoost", "XGBoost", "LightGBM", "SHAP", "Conformal Prediction", "Scikit-learn", "Pandas"],
     architecture: "Biomarker Data -> Preprocessing -> CatBoost Classifier -> Conformal Prediction Sets -> SHAP Explanations -> Risk Level",
@@ -91,7 +89,8 @@ export const projectsData: Project[] = [
       live: "https://enhanced-athlete-risk-predictor.onrender.com/",
       caseStudy: "/projects/health-ai"
     },
-    deployed: true
+    deployed: true,
+    screenshot: "/screens/athlete.jpg"
   },
   {
     id: "aiori-diag",
@@ -142,7 +141,8 @@ export const projectsData: Project[] = [
       github: "https://github.com/vishalbunn/Aegis-AI-",
       live: "https://aegis-ai-gamma-silk.vercel.app/"
     },
-    deployed: false
+    deployed: false,
+    screenshot: "/screens/aegis.jpg"
   }
 ];
 
@@ -155,84 +155,6 @@ export const statusFor = (id: string) =>
 
 export const originFor = (id: string) =>
   id === 'ticket-routing' || id === 'onelink' ? 'Calfus Inc.' : id === 'aiori-diag' ? 'IIFON' : id === 'health-ai' ? 'Research' : 'Personal';
-
-/** Cover: the project's architecture string rendered as a flow diagram. */
-const FlowCover = ({ architecture, featured }: { architecture: string; featured?: boolean }) => {
-  const nodes = architecture.split(/\s*(?:->|\|)\s*/).filter(Boolean);
-  return (
-    <div
-      className={`relative border-b border-black/[0.07] bg-paper-2 overflow-hidden ${featured ? 'px-8 py-10' : 'px-5 py-6'}`}
-      style={{ backgroundImage: 'radial-gradient(rgba(37,99,235,0.18) 1px, transparent 1px)', backgroundSize: '16px 16px' }}
-    >
-      <span className="absolute top-3 left-4 font-mono text-[9px] tracking-[0.2em] uppercase text-slate-500">System flow</span>
-      <div className={`flex flex-wrap items-center ${featured ? 'gap-2 pt-3' : 'gap-1.5 pt-4'}`}>
-        {nodes.map((n, i) => (
-          <span
-            key={i}
-            className={`font-mono rounded-md border bg-white shadow-sm whitespace-nowrap ${featured ? 'text-[11px] px-3 py-2' : 'text-[10px] px-2 py-1.5'} ${
-              i === 0 ? 'border-blue-600/40 text-blue-700' : i === nodes.length - 1 ? 'border-[#22c55e]/40 text-[#15803d]' : 'border-black/[0.12] text-slate-700'
-            }`}
-          >
-            {i > 0 && <span className="text-blue-500/80 mr-1.5">→</span>}
-            {n}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-export const ProjectCard = ({ project, featured, index = 0 }: { project: Project; featured?: boolean; index?: number }) => {
-  const status = statusFor(project.id);
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: (index % 2) * 0.05 }}
-      className={`ai-panel p-0 overflow-hidden flex flex-col ${featured ? 'md:col-span-2' : ''}`}
-    >
-      <FlowCover architecture={project.architecture} featured={featured} />
-
-      <div className={`flex flex-col flex-1 ${featured ? 'p-8' : 'p-6'}`}>
-        <div className="flex items-start justify-between gap-3">
-          <h3 className={`font-semibold text-black leading-snug ${featured ? 'text-2xl' : 'text-lg'}`}>{project.title}</h3>
-          <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-full border border-black/[0.1] bg-white text-slate-700">
-            <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`}></span>{status.label}
-          </span>
-        </div>
-        <p className="text-xs text-slate-500 mt-1 font-mono tracking-wide">{originFor(project.id)}</p>
-        <p className={`text-slate-600 mt-3 leading-relaxed ${featured ? 'text-[15px]' : 'text-sm line-clamp-4'}`}>{project.description}</p>
-
-        <div className="flex flex-wrap gap-1.5 mt-4">
-          {project.stack.slice(0, featured ? 8 : 5).map((tech) => (
-            <span key={tech} className="chip">{tech}</span>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-5 mt-auto pt-5">
-          <div className="w-full flex items-center gap-5 pt-4 border-t border-black/[0.07] text-sm font-medium">
-            {project.links.caseStudy && (
-              <Link to={project.links.caseStudy} className="inline-flex items-center gap-1 text-blue-600 hover:underline">
-                How it works <ArrowUpRight size={13} />
-              </Link>
-            )}
-            {project.links.live && (
-              <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-blue-600 hover:underline">
-                Live <ArrowUpRight size={13} />
-              </a>
-            )}
-            {project.links.github && (
-              <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-slate-600 hover:text-blue-600 ml-auto">
-                <Github size={14} /> Code
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </motion.article>
-  );
-};
 
 export interface StackGroup { title: string; skills: string[] }
 

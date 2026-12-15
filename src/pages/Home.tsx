@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, MapPin, ArrowRight, ArrowUpRight, Download, Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { projectsData, stackGroups, stackHighlights, statusFor, originFor, type Project } from '../portfolioData';
+import { Github, Linkedin, Mail, MapPin, ArrowRight, Download, Phone } from 'lucide-react';
+import { projectsData, stackGroups, stackHighlights } from '../portfolioData';
+import ProjectCard from '../components/ProjectCard';
 import TechIcon from '../components/TechIcon';
 
 const EMAIL = 'vishalhota9@gmail.com';
@@ -94,58 +94,6 @@ const Marquee = () => (
     </div>
 );
 
-/** Numbered index row: the row opens the case study; Live / Code are separate links on top. */
-const ProjectRow = ({ project, index }: { project: Project; index: number }) => {
-    const main = project.links.caseStudy ?? project.links.live ?? project.links.github;
-    const status = statusFor(project.id);
-    const stretch = "after:absolute after:inset-0 after:content-['']";
-    const mainLabel = `Open ${project.title}`;
-    const title = <h3 className="text-lg md:text-xl font-semibold text-slate-900 leading-snug">{project.title}</h3>;
-    return (
-        <div className="group relative grid grid-cols-[2rem_1fr_2rem] md:grid-cols-[3rem_1fr_9rem_2rem] gap-x-4 items-start py-6 px-3 -mx-3 rounded-xl hover:bg-white/70 transition-colors">
-            <span className="font-mono text-xs text-slate-500 group-hover:text-blue-600 transition-colors pt-1.5">{String(index + 1).padStart(2, '0')}</span>
-            <div>
-                {main && project.links.caseStudy ? (
-                    <Link to={main} aria-label={mainLabel} className={stretch}>{title}</Link>
-                ) : main ? (
-                    <a href={main} target="_blank" rel="noopener noreferrer" aria-label={mainLabel} className={stretch}>{title}</a>
-                ) : title}
-                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed max-w-xl">{project.description.split('. ')[0].replace(/\.$/, '')}.</p>
-                <p className="font-mono text-[11px] text-slate-500 mt-3 flex flex-wrap gap-x-2">
-                    {project.stack.slice(0, 5).map((t, i) => (<span key={t}>{i > 0 && <span className="text-slate-300 mr-2">/</span>}{t}</span>))}
-                </p>
-                {project.links.github && (
-                    <div className="relative z-10 mt-3 flex items-center gap-4 text-[13px] font-medium">
-                        {project.links.github && (
-                            <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-blue-600">
-                                <Github size={13} /> Code
-                            </a>
-                        )}
-                    </div>
-                )}
-            </div>
-            <div className="hidden md:flex flex-col items-end text-right font-mono text-[11px] uppercase tracking-wider text-slate-500 pt-1.5 gap-1">
-                <span>{originFor(project.id)}</span>
-                <span className="inline-flex items-center gap-1.5"><span className={`w-1.5 h-1.5 rounded-full ${status.dot}`}></span>{status.label}</span>
-            </div>
-            {project.links.live ? (
-                <a
-                    href={project.links.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open live demo of ${project.title}`}
-                    title="Open live demo"
-                    className="relative z-10 w-8 h-8 rounded-full border border-slate-900/15 text-slate-500 flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all"
-                >
-                    <ArrowUpRight size={16} />
-                </a>
-            ) : (
-                <ArrowUpRight size={18} className="mt-1.5 ml-auto text-slate-500 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            )}
-        </div>
-    );
-};
-
 const pillars = [
     ['#01 · AI', 'Agent pipelines', 'Orchestrated multi-agent flows with RAG retrieval, structured JSON output and human escalation paths.'],
     ['#02 · APIS', 'Contract first', 'Canonical REST APIs with Pydantic models, documented and validated in Swagger/OpenAPI before integration begins.'],
@@ -202,7 +150,7 @@ const Home = () => {
                     </motion.h2>
 
                     <motion.p {...fadeUp(0.24)} className="mt-6 text-base leading-7 text-slate-600 max-w-lg">
-                        Python backends, RAG-powered agent pipelines and canonical REST APIs, built to hold up in production. Final-year CS student at KL University, graduating with a 9.7 CGPA.
+                        Python backends, RAG-powered agent pipelines and canonical REST APIs, built to hold up in production. Final-year CS student at KL University, graduating with a <span className="font-semibold text-blue-600">9.7 CGPA</span>.
                     </motion.p>
 
                     <motion.div {...fadeUp(0.32)} className="flex flex-wrap items-center gap-2 mt-8 text-[13px] text-slate-600">
@@ -243,12 +191,12 @@ const Home = () => {
 
             {/* PROJECTS */}
             <Section id="projects" num="01" title="Projects">
-                <p className="font-mono text-[11px] tracking-[0.16em] uppercase text-slate-500 pb-4">Index · {projectsData.length} entries</p>
-                <div className="border-t border-slate-900/10">
+                <p className="text-base text-slate-600 leading-7 max-w-xl mb-8">
+                    Each card shows how the system works. Where there's a live app, flip to its preview.
+                </p>
+                <div className="flex flex-col gap-8">
                     {projectsData.map((p, i) => (
-                        <div key={p.id} className="border-b border-slate-900/10">
-                            <ProjectRow project={p} index={i} />
-                        </div>
+                        <ProjectCard key={p.id} project={p} index={i} />
                     ))}
                 </div>
             </Section>

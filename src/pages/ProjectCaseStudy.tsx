@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Github } from 'lucide-react';
 import { projectsData } from '../portfolioData';
+import ArchDiagram from '../components/ArchDiagrams';
 import type { Project } from '../portfolioData';
 
 const ProjectCaseStudy = () => {
@@ -54,6 +55,14 @@ const ProjectCaseStudy = () => {
                     </a>
                 </div>
                 )}
+            </div>
+
+            {/* Architecture */}
+            <div className="w-full mb-16">
+                <h3 className="font-sans text-xs tracking-widest text-slate-500 uppercase font-bold mb-6">How it works</h3>
+                <div className="rounded-2xl border border-slate-900/10 bg-white/80 p-4 md:p-8 overflow-x-auto">
+                    <ArchDiagram id={project.id} />
+                </div>
             </div>
 
             {/* Metrics Breakdown */}
