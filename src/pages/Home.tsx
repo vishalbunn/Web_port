@@ -103,7 +103,7 @@ const ProjectRow = ({ project, index }: { project: Project; index: number }) => 
     const title = <h3 className="text-lg md:text-xl font-semibold text-slate-900 leading-snug">{project.title}</h3>;
     return (
         <div className="group relative grid grid-cols-[2rem_1fr_2rem] md:grid-cols-[3rem_1fr_9rem_2rem] gap-x-4 items-start py-6 px-3 -mx-3 rounded-xl hover:bg-white/70 transition-colors">
-            <span className="font-mono text-xs text-slate-400 group-hover:text-blue-600 transition-colors pt-1.5">{String(index + 1).padStart(2, '0')}</span>
+            <span className="font-mono text-xs text-slate-500 group-hover:text-blue-600 transition-colors pt-1.5">{String(index + 1).padStart(2, '0')}</span>
             <div>
                 {main && project.links.caseStudy ? (
                     <Link to={main} aria-label={mainLabel} className={stretch}>{title}</Link>
@@ -140,7 +140,7 @@ const ProjectRow = ({ project, index }: { project: Project; index: number }) => 
                     <ArrowUpRight size={16} />
                 </a>
             ) : (
-                <ArrowUpRight size={18} className="mt-1.5 ml-auto text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <ArrowUpRight size={18} className="mt-1.5 ml-auto text-slate-500 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             )}
         </div>
     );

@@ -42,7 +42,7 @@ export const projectsData: Project[] = [
     links: {
       caseStudy: "/projects/ticket-routing"
     },
-    deployed: true
+    deployed: false
   },
   {
     id: "onelink",
@@ -65,7 +65,7 @@ export const projectsData: Project[] = [
     links: {
       caseStudy: "/projects/onelink"
     },
-    deployed: true
+    deployed: false
   },
   {
     id: "health-ai",
@@ -79,9 +79,9 @@ export const projectsData: Project[] = [
       "SHAP global and per-athlete explanations"
     ],
     metrics: [
-      { label: "Accuracy", value: "99.67%" },
-      { label: "F1 Score", value: "0.94" },
-      { label: "Confidence", value: "High" }
+      { label: "Models benchmarked", value: "3" },
+      { label: "Uncertainty", value: "Conformal" },
+      { label: "Explainability", value: "SHAP" }
     ],
     stack: ["Python", "CatBoost", "XGBoost", "LightGBM", "SHAP", "Conformal Prediction", "Scikit-learn", "Pandas"],
     architecture: "Biomarker Data -> Preprocessing -> CatBoost Classifier -> Conformal Prediction Sets -> SHAP Explanations -> Risk Level",
@@ -116,7 +116,7 @@ export const projectsData: Project[] = [
       github: "https://github.com/vishalbunn/Rtt_ping",
       caseStudy: "/projects/aiori-diag"
     },
-    deployed: true
+    deployed: false
   },
   {
     id: "aegis-ai",
@@ -142,7 +142,7 @@ export const projectsData: Project[] = [
       github: "https://github.com/vishalbunn/Aegis-AI-",
       live: "https://aegis-ai-gamma-silk.vercel.app/"
     },
-    deployed: true
+    deployed: false
   }
 ];
 
@@ -164,7 +164,7 @@ const FlowCover = ({ architecture, featured }: { architecture: string; featured?
       className={`relative border-b border-black/[0.07] bg-paper-2 overflow-hidden ${featured ? 'px-8 py-10' : 'px-5 py-6'}`}
       style={{ backgroundImage: 'radial-gradient(rgba(37,99,235,0.18) 1px, transparent 1px)', backgroundSize: '16px 16px' }}
     >
-      <span className="absolute top-3 left-4 font-mono text-[9px] tracking-[0.2em] uppercase text-slate-400">System flow</span>
+      <span className="absolute top-3 left-4 font-mono text-[9px] tracking-[0.2em] uppercase text-slate-500">System flow</span>
       <div className={`flex flex-wrap items-center ${featured ? 'gap-2 pt-3' : 'gap-1.5 pt-4'}`}>
         {nodes.map((n, i) => (
           <span
